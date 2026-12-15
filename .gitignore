@@ -1,0 +1,22 @@
+# Секреты — только локально
+.env
+
+# Окружения и кэши
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Большие данные передаются отдельно; сырые файлы не редактируются вручную
+data/raw/*.csv
+data/processed/*.csv
+
+# Локальные результаты и офлайн-зависимости
+reports/*.html
+offline_wheels/*.whl
+offline_wheels/*.tar
+
+# Локальные архивы данных и результаты проверки
+/202401-citibike-tripdata.zip
+/data/local_before_docker/

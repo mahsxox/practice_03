@@ -1,0 +1,13 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY requirements-docker.txt .
+COPY offline_wheels/ ./offline_wheels/
+RUN pip install --no-index --find-links=./offline_wheels -r requirements-docker.txt
+
+COPY src/clean.py ./src/clean.py
+CMD ["python", "src/clean.py"]
